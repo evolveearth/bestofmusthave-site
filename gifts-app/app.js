@@ -15,7 +15,7 @@
   var ref = ''; try{ var q0 = new URLSearchParams(location.search); ref = q0.get('ref') || ''; }catch(e){}
 
   /* ---------- voice: adapts to the tone picked and the person's element ---------- */
-  var TONES = {}; if(window.BOMH_TONE_TREE){ Object.keys(window.BOMH_TONE_TREE.leaf).forEach(function(k){ TONES[k] = window.BOMH_TONE_TREE.leaf[k]; }); }
+  var TONES = {}; if(window.BOMH_TONE_TREE){ window.BOMH_TONE_TREE.index.tones.filter(function(k){ return window.BOMH_TONE_TREE.leaf[k]; }).forEach(function(k){ TONES[k] = window.BOMH_TONE_TREE.leaf[k]; }); }
   var TONES_FALLBACK = {
     warm:   {label:'Warm and playful', map:'Here is {who} map. Tap a center to see gifts that help it.', shelf:'Gifts that help {who} {verb}', reveal:'Merry Christmas. These were chosen for your centers, with love.'},
     sacred: {label:'Sacred', map:'Each center of {who} life is speaking. Listen, then give.', shelf:'Offerings to help {who} {verb}', reveal:'A Christmas offering, chosen for the light in each of your centers.'},
@@ -139,8 +139,10 @@
   function paintShelf(){
     var c = C[st.center], all = shelfGifts(), n = perPage(), pages = Math.max(1, Math.ceil(all.length / n)); st.page = Math.min(st.page, pages - 1);
     var slice = all.slice(st.page * n, st.page * n + n);
-    $('#shelf-eye').textContent = c.n + ' · ' + c.el + ' · ' + (st.level === 'low' ? 'needs building up' : 'needs calming down');
+    var bal = (st.read[st.center] || 'ok') === 'ok';
+    $('#shelf-eye').textContent = c.n + ' · ' + c.el + ' · ' + (bal ? 'in balance, gifts for joy' : st.level === 'low' ? 'needs building up' : 'needs calming down');
     $('#shelf-h').textContent = T('shelf', VERB[st.level][st.center]);
+    $('#shelf-grid').style.setProperty('--c', c.hue);
     $('#shelf-grid').innerHTML = slice.map(function(g){ var mine = st.list.indexOf(g.id) > -1;
       return '<button class="card" data-gift="' + g.id + '"><span class="row"><span class="tag' + (g.kind === 'ours' ? ' ours' : '') + '">' + ({product:'Curated', ours:'Ours', experience:'Experience', digital:'Digital'}[g.kind]) + '</span>' + (mine ? '<span class="tag">On your list</span>' : '') + '</span><strong>' + esc(g.name) + '</strong><small>' + esc(g.why) + '</small></button>'; }).join('');
     $('#shelf-page').textContent = 'Set ' + (st.page + 1) + ' of ' + pages;
@@ -156,7 +158,7 @@
   function byId(id){ return D.gifts.filter(function(g){ return g.id === id; })[0]; }
   function openGift(id){
     var g = byId(id), c = C[g.center]; st.gift = id; var priced = g.cart && D.priced[g.cart];
-    $('#gift-eye').textContent = c.n + ' · ' + c.el + ' · ' + (g.level === 'low' ? 'builds it up' : 'calms it down');
+    $('#gift-eye').textContent = c.n + ' · ' + c.el + ' · ' + (g.level === 'low' ? 'builds it up' : 'calms it down'); $('#gift-h').style.borderLeft = '4px solid ' + c.hue; $('#gift-h').style.paddingLeft = '12px';
     $('#gift-h').textContent = g.name;
     $('#gift-why').textContent = g.why;
     $('#gift-fit').textContent = (st.who === 'me' ? 'Your ' : whoWord(true) + ' ') + c.n.toLowerCase() + ' center (' + c.theme + ') ' + (g.level === 'low' ? 'reads as needing more. This gift helps it ' : 'reads as running hot. This gift helps it ') + VERB[g.level][g.center].replace(/^/, '') + '.';
