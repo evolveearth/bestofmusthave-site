@@ -14,6 +14,10 @@ on:
     branches: [main]
     paths: ['gifts-app/**', '.github/workflows/deploy-gift-finder.yml']
   workflow_dispatch:
+  # Every hour: goes live on its own as soon as the keys land in GitHub, with nobody pressing anything.
+  # Once the live page already carries this commit, the hourly run stops at the check and uploads nothing.
+  schedule:
+    - cron: '17 * * * *'
 
 concurrency:
   group: cloudflare-pages-bomh-gifts
@@ -35,13 +39,17 @@ jobs:
           TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then echo "Cloudflare secrets not set yet: nothing deployed."; echo "ready=no" >> "$GITHUB_OUTPUT"; else echo "ready=yes" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then echo "Cloudflare secrets not set yet: nothing deployed."; echo "ready=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(curl -s https://bomh-gifts.pages.dev/version.txt)" = "$GITHUB_SHA" ]; then
+            echo "Live page already carries $GITHUB_SHA: nothing to do."; echo "ready=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "ready=yes" >> "$GITHUB_OUTPUT"
       - name: Build the tone tree and copy only the site files
         if: steps.gate.outputs.ready == 'yes'
         working-directory: gifts-app
         run: |
           node tools/build-tree.mjs
           mkdir -p /tmp/site && rsync -a --exclude functions --exclude tools --exclude tone-tree ./ /tmp/site/
+          printf '%s' "$GITHUB_SHA" > /tmp/site/version.txt
       - name: Make sure the Pages project and its learning store exist
         if: steps.gate.outputs.ready == 'yes'
         env:
