@@ -1,0 +1,16 @@
+{
+ "id": "crown",
+ "when": "center crown reads low (needs building up) or high (needs calming down)",
+ "low": {
+  "warm": 0,
+  "sacred": 2,
+  "funny": 0,
+  "quick": 0
+ },
+ "high": {
+  "warm": 1,
+  "sacred": 0,
+  "funny": 0,
+  "quick": 1
+ }
+}

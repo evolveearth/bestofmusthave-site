@@ -1,0 +1,11 @@
+{
+ "id": "for-someone-else",
+ "when": "shopping for a loved one",
+ "why": "Gift givers like a smile.",
+ "weights": {
+  "warm": 1,
+  "sacred": 0,
+  "funny": 1,
+  "quick": 0
+ }
+}

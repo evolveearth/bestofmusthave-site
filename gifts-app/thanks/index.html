@@ -1,0 +1,13 @@
+<!doctype html><html lang="en" data-chakra="thirdeye" data-strength="bright"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you | Gift Finder</title><link rel="stylesheet" href="https://css.evolveearth.com/chakras.css"><link rel="stylesheet" href="../app.css?v=20261219"></head>
+<body><div class="app"><header class="bar"><a class="brand" href="/"><b>Gift Finder</b><span>Best of Must Have</span></a></header>
+<main class="stage"><section class="layer now"><span class="eyebrow">Order</span><h1>Thank you</h1><div id="ty"><p class="lead">Checking your payment…</p></div><a class="btn ghost" href="/">Find another gift</a></section></main>
+<footer class="foot"><span>Best of Must Have · Evolve Earth LLC</span></footer></div>
+<script>
+fetch('/api/order?session_id=' + encodeURIComponent(new URLSearchParams(location.search).get('session_id') || '')).then(function(r){ return r.json(); }).then(function(j){
+  var t = document.getElementById('ty');
+  if(j.ok){ t.innerHTML = '<p class="lead">Your payment went through. Your receipt is on its way by email.</p>' + j.items.map(function(i){ return '<a class="btn" href="' + i.download + '" rel="noopener">Download ' + i.name.replace(/</g,'&lt;') + '</a>'; }).join(' ');
+    try{ localStorage.removeItem('bomh_gift_list'); }catch(e){} }
+  else t.innerHTML = '<p class="lead">We could not confirm this payment yet. If you were charged, reply to your receipt email and we sort it out.</p>';
+}).catch(function(){ document.getElementById('ty').innerHTML = '<p class="lead">We could not confirm this payment yet. If you were charged, reply to your receipt email.</p>'; });
+</script></body></html>

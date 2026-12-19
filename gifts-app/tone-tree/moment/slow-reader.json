@@ -1,0 +1,11 @@
+{
+ "id": "slow-reader",
+ "when": "average answer over 6 seconds",
+ "why": "Taking it in: give depth.",
+ "weights": {
+  "warm": 1,
+  "sacred": 2,
+  "funny": 0,
+  "quick": -1
+ }
+}

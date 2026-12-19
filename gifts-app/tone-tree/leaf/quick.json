@@ -1,0 +1,13 @@
+{
+ "label": "Just the gifts",
+ "map": "Tap a center for gift ideas.",
+ "shelf": "Gifts to help {who} {verb}",
+ "reveal": "Merry Christmas. Picked for you.",
+ "kindOrder": [
+  "product",
+  "ours",
+  "digital",
+  "experience"
+ ],
+ "id": "quick"
+}

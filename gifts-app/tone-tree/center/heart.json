@@ -1,0 +1,16 @@
+{
+ "id": "heart",
+ "when": "center heart reads low (needs building up) or high (needs calming down)",
+ "low": {
+  "warm": 2,
+  "sacred": 1,
+  "funny": 0,
+  "quick": 0
+ },
+ "high": {
+  "warm": 2,
+  "sacred": 0,
+  "funny": 0,
+  "quick": 0
+ }
+}

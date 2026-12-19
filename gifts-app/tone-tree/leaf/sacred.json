@@ -1,0 +1,13 @@
+{
+ "label": "Sacred",
+ "map": "Each center of {who} life is speaking. Listen, then give.",
+ "shelf": "Offerings to help {who} {verb}",
+ "reveal": "A Christmas offering, chosen for the light in each of your centers.",
+ "kindOrder": [
+  "ours",
+  "experience",
+  "product",
+  "digital"
+ ],
+ "id": "sacred"
+}

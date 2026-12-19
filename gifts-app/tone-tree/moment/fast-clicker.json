@@ -1,0 +1,11 @@
+{
+ "id": "fast-clicker",
+ "when": "average answer under 1.5 seconds",
+ "why": "In a hurry: get to the gifts.",
+ "weights": {
+  "warm": 0,
+  "sacred": -1,
+  "funny": 0,
+  "quick": 3
+ }
+}

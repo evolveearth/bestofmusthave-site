@@ -1,0 +1,11 @@
+{
+ "id": "for-me",
+ "when": "making their own wish list",
+ "why": "Self-reflection invites depth.",
+ "weights": {
+  "warm": 0,
+  "sacred": 1,
+  "funny": 0,
+  "quick": 0
+ }
+}

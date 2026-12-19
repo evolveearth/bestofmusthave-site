@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-chakra="thirdeye" data-strength="bright" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Chakra Gift Finder | Best of Must Have</title>
+<meta name="description" content="Read the seven centers of someone you love, or your own, and find Christmas gifts matched to what each center needs. Free, fun, and easy to share.">
+<link rel="canonical" href="https://gifts.bestofmusthave.com/">
+<meta property="og:title" content="I read their seven centers and found the perfect Christmas gift">
+<meta property="og:description" content="A two-minute reading of someone's seven centers, then gifts matched to each one. Try it for your dad, your partner, or yourself.">
+<meta property="og:url" content="https://gifts.bestofmusthave.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="https://css.evolveearth.com/chakras.css">
+<link rel="stylesheet" href="./app.css?v=20261219">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Christmas Chakra Gift Finder","url":"https://gifts.bestofmusthave.com/","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Best of Must Have · Evolve Earth LLC","url":"https://bestofmusthave.com/"}}</script>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <a class="brand" href="https://bestofmusthave.com/"><b>Gift Finder</b><span>Best of Must Have</span></a>
+    <div class="bar-r"><span class="count" id="count"></span><span class="sr" id="crumb" aria-live="polite"></span>
+      <button class="pill" id="share-btn">Share</button><button class="pill" id="list-btn">List · <span id="list-n">0</span></button></div>
+  </header>
+
+  <main class="stage" id="stage" aria-label="Gift finder. Scroll or pinch to zoom in and out.">
+    <section class="layer" data-layer="reveal" aria-labelledby="reveal-h">
+      <span class="eyebrow">A Christmas gift reveal</span><h1 id="reveal-h">For you, with love</h1><p class="lead" id="reveal-lead"></p>
+      <div class="grid shelf" id="reveal-grid"></div>
+      <div class="row"><button class="btn" id="reveal-go">Find gifts for someone you love</button></div>
+    </section>
+
+    <section class="layer" data-layer="who" aria-labelledby="who-h">
+      <span class="eyebrow">Christmas gift finder · seven centers</span>
+      <h1 id="who-h">Who are you finding a gift for?</h1>
+      <p class="lead">Read their seven centers in two minutes, then see gifts matched to what each center needs.</p>
+      <div class="row"><label class="sr" for="who-name">Their first name</label><input class="field" id="who-name" maxlength="30" placeholder="Their first name (optional)"></div>
+      <div class="grid choices" id="who-grid"></div>
+      <div class="row" id="tone" aria-label="How it should feel"></div>
+    </section>
+
+    <section class="layer" data-layer="way" aria-labelledby="way-h">
+      <span class="eyebrow">Step 2 of 3</span><h1 id="way-h">How should we read their centers?</h1>
+      <div class="grid ways" id="way-grid"></div>
+      <p class="hint">Zoom out (scroll up, pinch, or press minus) to go back.</p>
+    </section>
+
+    <section class="layer" data-layer="read" aria-label="Reading">
+      <div id="read-box"></div>
+    </section>
+
+    <section class="layer" data-layer="map" aria-labelledby="map-h">
+      <span class="eyebrow">Wide view · zoom into any center</span><h1 id="map-h">Gift map</h1><p class="lead" id="map-lead"></p>
+      <div class="grid map" id="map-grid"></div>
+      <div class="row"><button class="btn ghost" id="redo">Read someone else</button><span class="hint">Scroll down or pinch to zoom in. Scroll up to zoom out.</span></div>
+    </section>
+
+    <section class="layer" data-layer="shelf" aria-labelledby="shelf-h">
+      <span class="eyebrow" id="shelf-eye"></span><h2 id="shelf-h"></h2>
+      <div class="grid shelf" id="shelf-grid"></div>
+      <div class="row"><button class="btn ghost" id="shelf-prev">Previous</button><span class="hint" id="shelf-page"></span><button class="btn ghost" id="shelf-next">Next set</button><button class="pill" id="shelf-flip"></button></div>
+    </section>
+
+    <section class="layer" data-layer="gift" aria-labelledby="gift-h">
+      <div class="detail"><span class="eyebrow" id="gift-eye"></span><h1 id="gift-h"></h1><p id="gift-why"></p><p class="lead" id="gift-fit"></p>
+        <div class="actions" id="gift-acts"></div><p class="hint" id="gift-note"></p></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Best of Must Have · Evolve Earth LLC</span>
+    <span>Some links earn us a small fee at no cost to you · <a href="https://bestofmusthave.com/privacy/">Privacy</a></span>
+  </footer>
+</div>
+
+<div class="sheet" id="list-sheet" role="dialog" aria-label="Your gift list"><button class="sheet-x" aria-label="Close">×</button><span class="eyebrow">Your gift list</span><div id="list-body"></div></div>
+<div class="sheet" id="share-sheet" role="dialog" aria-label="Share"><button class="sheet-x" aria-label="Close">×</button><span class="eyebrow">Share the gift reveal</span><div id="share-body"></div></div>
+
+<script src="./data/gifts.js?v=20261219"></script>
+<script src="./tone-tree.js?v=20261219"></script>
+<script src="./tone.js?v=20261219"></script>
+<script src="./app.js?v=20261219"></script>
+</body>
+</html>

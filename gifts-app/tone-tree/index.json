@@ -1,0 +1,3 @@
+{"version":"2026-12-19.1","tones":["warm","sacred","funny","quick"],"explore":0.1,
+ "walk":["element","center","moment","learned"],
+ "note":"Sum weights from every matching branch, then pick the highest tone. Visitor's own tap always wins."}

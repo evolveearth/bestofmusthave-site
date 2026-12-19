@@ -1,0 +1,11 @@
+{
+ "id": "late-night",
+ "when": "local hour 22:00 to 04:59",
+ "why": "Tender hour: slower and more sacred.",
+ "weights": {
+  "warm": 1,
+  "sacred": 2,
+  "funny": -1,
+  "quick": 0
+ }
+}

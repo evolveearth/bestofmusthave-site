@@ -1,0 +1,13 @@
+{
+ "label": "Warm and playful",
+ "map": "Here is {who} map. Tap a center to see gifts that help it.",
+ "shelf": "Gifts that help {who} {verb}",
+ "reveal": "Merry Christmas. These were chosen for your centers, with love.",
+ "kindOrder": [
+  "ours",
+  "product",
+  "experience",
+  "digital"
+ ],
+ "id": "warm"
+}

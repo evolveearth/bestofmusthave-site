@@ -1,0 +1,16 @@
+{
+ "id": "throat",
+ "when": "center throat reads low (needs building up) or high (needs calming down)",
+ "low": {
+  "warm": 0,
+  "sacred": 0,
+  "funny": 2,
+  "quick": 0
+ },
+ "high": {
+  "warm": 0,
+  "sacred": 1,
+  "funny": 0,
+  "quick": 1
+ }
+}
