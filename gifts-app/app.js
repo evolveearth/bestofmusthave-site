@@ -73,7 +73,7 @@
   /* ---------- layer: way ---------- */
   function paintWays(){
     var w = whoWord(false);
-    $('#way-h').textContent = st.who === 'me' ? 'How should we read your centers?' : 'How should we read ' + w + "'s centers?";
+    $('#way-h').textContent = st.who === 'me' ? 'How should we read your centers?' : 'How should we read ' + whoWord(true) + ' centers?';
     $('#way-grid').innerHTML = [
       ['quiz','Quick quiz','Seven easy questions, one per center. About two minutes.'],
       ['soul','Soul Signature','Use their element from the Soul Signature: Wind, Fire or Earth.'],
@@ -122,7 +122,7 @@
 
   /* ---------- layer: wide view ---------- */
   function paintMap(){
-    $('#map-h').textContent = st.who === 'me' ? 'Your Christmas gift map' : whoWord(true) + ' Christmas gift map';
+    var mh = st.who === 'me' ? 'Your Christmas gift map' : whoWord(true) + ' Christmas gift map'; $('#map-h').textContent = mh.charAt(0).toUpperCase() + mh.slice(1);
     $('#map-lead').textContent = T('map') + (st.element ? ' Element: ' + st.element + (st.way === 'likes' ? ' (a playful guess from the birthday month).' : '.') : '');
     $('#map-grid').innerHTML = KEYS.map(function(k){ var s = st.read[k] || 'ok', n = s === 'ok' ? 0 : D.gifts.filter(function(g){ return g.center === k && g.level === s; }).length;
       return '<button class="card ctr ' + s + '" data-ctr="' + k + '" style="--c:' + C[k].hue + '"><span class="dot"></span><span class="n">' + C[k].n + '</span><small>' + C[k].el + ' · ' + C[k].theme + '</small><span class="state"></span>' + (n ? '<span class="gifts">' + n + ' gifts ›</span>' : '<span class="gifts">Gifts for joy ›</span>') + '</button>'; }).join('');
@@ -141,7 +141,7 @@
     var slice = all.slice(st.page * n, st.page * n + n);
     var bal = (st.read[st.center] || 'ok') === 'ok';
     $('#shelf-eye').textContent = c.n + ' · ' + c.el + ' · ' + (bal ? 'in balance, gifts for joy' : st.level === 'low' ? 'needs building up' : 'needs calming down');
-    $('#shelf-h').textContent = T('shelf', VERB[st.level][st.center]);
+    var sh = T('shelf', VERB[st.level][st.center]); $('#shelf-h').textContent = sh.charAt(0).toUpperCase() + sh.slice(1);
     $('#shelf-grid').style.setProperty('--c', c.hue);
     $('#shelf-grid').innerHTML = slice.map(function(g){ var mine = st.list.indexOf(g.id) > -1;
       return '<button class="card" data-gift="' + g.id + '"><span class="row"><span class="tag' + (g.kind === 'ours' ? ' ours' : '') + '">' + ({product:'Curated', ours:'Ours', experience:'Experience', digital:'Digital'}[g.kind]) + '</span>' + (mine ? '<span class="tag">On your list</span>' : '') + '</span><strong>' + esc(g.name) + '</strong><small>' + esc(g.why) + '</small></button>'; }).join('');

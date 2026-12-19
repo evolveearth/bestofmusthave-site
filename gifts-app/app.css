@@ -85,5 +85,6 @@ h2{font-size:clamp(22px,3.4vw,30px)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:6px 0;border-top:1px solid var(--g-line);font-size:12px;color:var(--g-ink-soft)}
 .foot a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:859px){.map .ctr small,.map .ctr .dot{display:none}.map .ctr{gap:2px;padding:8px 10px}.map .ctr .n{font-size:19px}.map .ctr .gifts{margin-top:0}}
 @media (max-width:520px){.brand span{display:none}.count{display:none}.card{padding:10px}.card small{-webkit-line-clamp:2}}
 @media (max-height:620px){.card small{-webkit-line-clamp:1}.layer{gap:8px;padding:8px 0}}
