@@ -131,7 +131,7 @@
   $('#redo').addEventListener('click', function(){ show('who'); });
 
   /* ---------- layer: shelf ---------- */
-  function perPage(){ return matchMedia('(min-width:860px)').matches ? (innerHeight > 760 ? 6 : 3) : (innerHeight > 700 ? 4 : 2); }
+  function perPage(){ return matchMedia('(min-width:860px)').matches ? (innerHeight > 760 ? 6 : 3) : (innerHeight > 600 ? 4 : 2); }
   function shelfGifts(){ var lv = st.level, ko = (TONES[st.tone] && TONES[st.tone].kindOrder) || ['ours','product','experience','digital'];
     return D.gifts.filter(function(g){ return g.center === st.center && g.level === lv; }).map(function(g, i){ return {g: g, i: i}; })
       .sort(function(a, b){ return (ko.indexOf(a.g.kind) - ko.indexOf(b.g.kind)) || (a.i - b.i); }).map(function(x){ return x.g; }); }
