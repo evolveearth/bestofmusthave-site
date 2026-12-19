@@ -19,7 +19,7 @@
   var TONES_FALLBACK = {
     warm:   {label:'Warm and playful', map:'Here is {who} map. Tap a center to see gifts that help it.', shelf:'Gifts that help {who} {verb}', reveal:'Merry Christmas. These were chosen for your centers, with love.'},
     sacred: {label:'Sacred', map:'Each center of {who} life is speaking. Listen, then give.', shelf:'Offerings to help {who} {verb}', reveal:'A Christmas offering, chosen for the light in each of your centers.'},
-    funny:  {label:'Funny', map:'Good news: {who} is a work of art. Slightly unbalanced art. Tap to fix it with presents.', shelf:'Presents that help {who} {verb} (results not guaranteed, joy is)', reveal:'Merry Christmas. Science (sort of) says these are exactly your vibe.'},
+    funny:  {label:'Funny', map:'Good news: {who} life is a work of art. Slightly unbalanced art. Tap a center to fix it with presents.', shelf:'Presents that help {who} {verb} (results not guaranteed, joy is)', reveal:'Merry Christmas. Science (sort of) says these are exactly your vibe.'},
     quick:  {label:'Just the gifts', map:'Tap a center for gift ideas.', shelf:'Gifts to help {who} {verb}', reveal:'Merry Christmas. Picked for you.'}
   };
   if(!Object.keys(TONES).length) TONES = TONES_FALLBACK;
@@ -196,7 +196,7 @@
     var em = $('#pay-em').value.trim(), msg = $('#pay-msg'), items = st.list.map(byId).filter(function(g){ return g && g.cart && D.priced[g.cart]; }).map(function(g){ return g.cart; });
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ msg.textContent = 'Please enter a valid email.'; return; }
     msg.textContent = 'One moment…';
-    fetch('/api/checkout', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email: em, items: items, ref: ref})})
+    fetch('/api/checkout', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.assign({email: em, items: items, ref: ref}, (window.EEShare && window.EEShare.checkoutFields) ? window.EEShare.checkoutFields() : {}))})
       .then(function(r){ return r.json(); }).then(function(j){ if(!(j && j.mount)) throw 0; fb('buy'); mountStripe(j); })
       .catch(function(){ lead({email: em, intent: 'order:' + items.join('+'), message: 'Gift finder order request: ' + items.join(', ')}).then(function(){ msg.textContent = 'Your order is saved. Card checkout on this page opens very soon, and we email you the moment it does.'; }).catch(function(){ msg.textContent = 'That did not go through. Please try again.'; }); });
   });
@@ -208,20 +208,20 @@
     return u + (via ? '&via=' + via : '') + (ref ? '&ref=' + encodeURIComponent(ref) : ''); }
   function openShare(){
     var url = revealUrl(''), txt = st.who === 'me' ? 'My Christmas wish list, read from my seven centers' : 'I read ' + whoWord(true) + ' seven centers and found the perfect Christmas gifts';
-    $('#share-body').innerHTML = '<p class="hint">' + (st.who === 'me' ? 'Send your wish list. They see why each gift fits you.' : 'Send this to ' + esc(whoWord(false)) + ' on Christmas morning, or share it so friends find gifts too.') + '</p>' +
-      '<div class="grid share-grid">' + [['ig','Instagram'],['fb','Facebook'],['x','X'],['tt','TikTok']].map(function(p){ return '<button class="btn ghost" data-share="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div>' +
-      '<button class="btn" data-share="link">Copy the gift reveal link</button><p class="msg" id="share-msg" role="status"></p>';
+    $('#share-body').innerHTML = '<p class="hint">' + (st.who === 'me' ? 'Send your wish list. They see why each gift fits you.' : 'Send this to ' + esc(whoWord(false)) + ' on Christmas morning. They see why each gift fits their centers.') + '</p>' +
+      '<button class="btn" data-share="send">' + (st.who === 'me' ? 'Send my wish list' : 'Send the gift reveal') + '</button>' +
+      '<button class="btn ghost" data-share="link">Copy the gift reveal link</button>' +
+      (window.EEShare ? '<button class="btn ghost" data-share="save">Share and save: ' + (window.EEShare.percent() ? window.EEShare.percent() + '% off unlocked' : 'a little off for each app you share to') + '</button>' : '') +
+      '<p class="msg" id="share-msg" role="status"></p>';
     $('#share-body').dataset.txt = txt; closeSheets(); $('#share-sheet').classList.add('open');
   }
   $('#share-btn').addEventListener('click', openShare);
   $('#share-body').addEventListener('click', function(e){
-    var b = e.target.closest('[data-share]'); if(!b) return; var via = b.dataset.share, url = revealUrl(via === 'link' ? '' : via), txt = $('#share-body').dataset.txt, m = $('#share-msg');
-    var copy = function(done){ (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ m.textContent = done; }).catch(function(){ m.textContent = url; }); };
-    if(via === 'fb') window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener');
-    else if(via === 'x') window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(txt) + '&url=' + encodeURIComponent(url), '_blank', 'noopener');
-    else if(via === 'ig' || via === 'tt'){ if(navigator.share) navigator.share({title: 'Christmas gift map', text: txt, url: url}).catch(function(){}); else copy('Link copied. Paste it in your ' + (via === 'ig' ? 'Instagram story or bio' : 'TikTok caption or bio') + '.'); }
-    else copy('Link copied. Paste it anywhere.');
-    track('share:' + via); fb('share'); try{ if(window.BOMH_ON_SHARE) window.BOMH_ON_SHARE(via, url); }catch(err){}
+    var b = e.target.closest('[data-share]'); if(!b) return; var how = b.dataset.share, url = revealUrl(how), txt = $('#share-body').dataset.txt, m = $('#share-msg');
+    if(how === 'save'){ closeSheets(); try{ window.EEShare.open(); }catch(err){} track('share:save'); fb('share'); return; }
+    var copy = function(){ (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ m.textContent = 'Link copied. Paste it in a message, a card or a story.'; }).catch(function(){ m.textContent = url; }); };
+    if(how === 'send' && navigator.share) navigator.share({title: 'Christmas gift map', text: txt, url: url}).catch(function(){}); else copy();
+    track('share:' + how); fb('share');
   });
 
   /* ---------- reveal: what the person receiving sees ---------- */
