@@ -177,7 +177,9 @@
     "Most voted",
     "Helped me",
     "Most gifted",
-    "Made by us"
+    "Made by us",
+    "Live on Amazon",
+    "AI directory"
    ]
   },
   {
@@ -196,6 +198,18 @@
     "Self-care",
     "Free to start",
     "Calm the mind"
+   ]
+  },
+  {
+   "id": "age",
+   "label": "Age",
+   "options": [
+    "Under 13",
+    "Teens",
+    "20s",
+    "30s and 40s",
+    "50s and 60s",
+    "70 and up"
    ]
   },
   {
@@ -265,6 +279,799 @@
   }
  ],
  "picks": [
+  {
+   "id": "amz-b0cfpjyx7p",
+   "chakra": "heart",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Kindle Paperwhite (16 GB, Glare-Free)",
+   "short": "Kindle Paperwhite",
+   "badge": "Heart · Quiet Joy",
+   "why": "Weeks of battery, warm amber night light, and waterproof reading anywhere—our #1 gift for people who value quiet time.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "christmas",
+    "justbecause",
+    "birthday"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live",
+    "giftable"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Heart Signature Feed · Holiday Gifts",
+   "tags": [
+    "kindle",
+    "paperwhite",
+    "glare",
+    "free",
+    "heart",
+    "quiet",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B0CFPJYX7P?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-holiday.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b00i8g9y9s",
+   "chakra": "heart",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Barefoot Dreams CozyChic Throw Blanket",
+   "short": "CozyChic Throw",
+   "badge": "Heart · Warmth",
+   "why": "Unusually soft, washable microfiber knit that becomes everyone's favorite blanket in the house within ten minutes.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "christmas",
+    "justbecause",
+    "birthday"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live",
+    "giftable"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Heart Signature Feed · Holiday Gifts",
+   "tags": [
+    "barefoot",
+    "dreams",
+    "cozychic",
+    "throw",
+    "blanket",
+    "heart",
+    "warmth",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B00I8G9Y9S?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-wellness.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b073wjl99w",
+   "chakra": "heart",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "YETI Rambler 20 oz Travel Tumbler",
+   "short": "YETI Rambler",
+   "badge": "Heart · Daily Ritual",
+   "why": "Keeps morning coffee hot for hours without metallic aftertaste and survives years of travel.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "christmas",
+    "justbecause",
+    "birthday"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live",
+    "giftable"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Heart Signature Feed · Holiday Gifts",
+   "tags": [
+    "yeti",
+    "rambler",
+    "travel",
+    "tumbler",
+    "heart",
+    "daily",
+    "ritual",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B073WJL99W?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-kitchen.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b0d54jzthy",
+   "chakra": "heart",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Apple AirTag 4-Pack (Luggage & Keys)",
+   "short": "Apple AirTag 4-Pack",
+   "badge": "Heart · Peace of Mind",
+   "why": "Zero-stress holiday travel—quietly tracks suitcases, keys, and backpacks from your phone.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "christmas",
+    "justbecause",
+    "birthday"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live",
+    "giftable"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Heart Signature Feed · Holiday Gifts",
+   "tags": [
+    "apple",
+    "airtag",
+    "pack",
+    "luggage",
+    "keys",
+    "heart",
+    "peace",
+    "mind",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B0D54JZTHY?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-tech.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b00ch9qwou",
+   "chakra": "sacral",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Breville Barista Express Espresso Machine",
+   "short": "Breville Barista",
+   "badge": "Sacral · Morning Craft",
+   "why": "Built-in conical burr grinder and real steam wand—turns every morning into a cafe ritual that pays for itself.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "housewarming",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Sacral Signature Feed · Kitchen & Ritual",
+   "tags": [
+    "breville",
+    "barista",
+    "express",
+    "espresso",
+    "machine",
+    "sacral",
+    "morning",
+    "craft",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B00CH9QWOU?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-kitchen.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b089tq82wt",
+   "chakra": "sacral",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Ninja Foodi DualZone 8-Quart Air Fryer",
+   "short": "Ninja DualZone",
+   "badge": "Sacral · Effortless Cooking",
+   "why": "Two independent baskets finish mains and sides crisp and hot at the exact same minute.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "housewarming",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Sacral Signature Feed · Kitchen & Ritual",
+   "tags": [
+    "ninja",
+    "foodi",
+    "dualzone",
+    "quart",
+    "fryer",
+    "sacral",
+    "effortless",
+    "cooking",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B089TQ82WT?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-kitchen.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b00006jsua",
+   "chakra": "sacral",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Lodge 10.25-Inch Pre-Seasoned Cast Iron Skillet",
+   "short": "Lodge Cast Iron",
+   "badge": "Sacral · Heirloom Tool",
+   "why": "Simple, indestructible, and gets better every year you cook on it—from seared steaks to oven cornbread.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "housewarming",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Sacral Signature Feed · Kitchen & Ritual",
+   "tags": [
+    "lodge",
+    "inch",
+    "seasoned",
+    "cast",
+    "iron",
+    "skillet",
+    "sacral",
+    "heirloom",
+    "tool",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B00006JSUA?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-kitchen.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b01ihhlb3w",
+   "chakra": "sacral",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "ThermoPro Instant-Read Digital Thermometer",
+   "short": "ThermoPro Probe",
+   "badge": "Sacral · Precision",
+   "why": "2-second waterproof probe removes all guesswork from holiday roasts and weeknight grilling.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "housewarming",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Sacral Signature Feed · Kitchen & Ritual",
+   "tags": [
+    "thermopro",
+    "instant",
+    "read",
+    "digital",
+    "thermometer",
+    "sacral",
+    "precision",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B01IHHLB3W?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-kitchen.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b07vvk39f7",
+   "chakra": "thirdeye",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Levoit Core 300 True HEPA Air Purifier",
+   "short": "Levoit Air Purifier",
+   "badge": "Third Eye · Clear Air",
+   "why": "Whisper-quiet bedroom filtration that removes dust, pollen, and smoke so you wake up clear-headed.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "getwell",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Third Eye Signature Feed · Sanctuary & Sleep",
+   "tags": [
+    "levoit",
+    "core",
+    "true",
+    "hepa",
+    "purifier",
+    "third",
+    "clear",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B07VVK39F7?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-wellness.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b00einbsj2",
+   "chakra": "thirdeye",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Coop Home Goods Adjustable Memory Pillow",
+   "short": "Coop Pillow",
+   "badge": "Third Eye · Deep Rest",
+   "why": "Add or remove cross-cut fill until your neck alignment feels effortless—one of the highest-return upgrades for sleep.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "getwell",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Third Eye Signature Feed · Sanctuary & Sleep",
+   "tags": [
+    "coop",
+    "home",
+    "goods",
+    "adjustable",
+    "memory",
+    "pillow",
+    "third",
+    "deep",
+    "rest",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B00EINBSJ2?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-wellness.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b0ck3m4q4b",
+   "chakra": "thirdeye",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Theragun Relief Percussion Massager",
+   "short": "Theragun Relief",
+   "badge": "Third Eye · Recovery",
+   "why": "Quiet, lightweight ergonomic percussion for tight shoulders and lower backs at the end of long days.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "getwell",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Third Eye Signature Feed · Sanctuary & Sleep",
+   "tags": [
+    "theragun",
+    "relief",
+    "percussion",
+    "massager",
+    "third",
+    "recovery",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B0CK3M4Q4B?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-wellness.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b09t4yzgqr",
+   "chakra": "thirdeye",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Shark AI Ultra Self-Empty Robot Vacuum",
+   "short": "Shark AI Ultra",
+   "badge": "Third Eye · Zero Clutter",
+   "why": "Maps your rooms cleanly and empties itself for 60 days so floors stay spotless without mental effort.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "getwell",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Third Eye Signature Feed · Sanctuary & Sleep",
+   "tags": [
+    "shark",
+    "ultra",
+    "self",
+    "empty",
+    "robot",
+    "vacuum",
+    "third",
+    "zero",
+    "clutter",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B09T4YZGQR?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-wellness.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b09xs7jwhh",
+   "chakra": "solar",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Sony WH-1000XM5 Wireless Headphones",
+   "short": "Sony WH-1000XM5",
+   "badge": "Solar · Deep Focus",
+   "why": "Effortless silence on flights and in busy cafes with 30-hour battery and crisp call clarity.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "graduation",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Solar Signature Feed · Focus & Tech",
+   "tags": [
+    "sony",
+    "1000xm5",
+    "wireless",
+    "headphones",
+    "solar",
+    "deep",
+    "focus",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B09XS7JWHH?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-tech.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b0cfdpqxn4",
+   "chakra": "solar",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Anker MagGo 10,000mAh Qi2 Power Bank",
+   "short": "Anker MagGo",
+   "badge": "Solar · Always Charged",
+   "why": "Snap-on magnetic 15W wireless charging with a built-in kickstand and live battery readout.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "graduation",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Solar Signature Feed · Focus & Tech",
+   "tags": [
+    "anker",
+    "maggo",
+    "000mah",
+    "power",
+    "bank",
+    "solar",
+    "always",
+    "charged",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B0CFDPQXN4?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-tech.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b0c9l96ms8",
+   "chakra": "solar",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Jackery Explorer 300 Plus Power Station",
+   "short": "Jackery 300 Plus",
+   "badge": "Solar · Off-Grid Power",
+   "why": "Silent indoor LiFePO4 battery station for road trips, remote work, and home backup power.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "graduation",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Solar Signature Feed · Focus & Tech",
+   "tags": [
+    "jackery",
+    "explorer",
+    "plus",
+    "power",
+    "station",
+    "solar",
+    "grid",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B0C9L96MS8?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-tech.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b095kv736g",
+   "chakra": "solar",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Philips Hue White & Color Starter Kit",
+   "short": "Philips Hue Kit",
+   "badge": "Solar · Rhythm",
+   "why": "Shift from crisp daylight focus to warm candlelight wind-down with one tap.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "graduation",
+    "christmas"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Solar Signature Feed · Focus & Tech",
+   "tags": [
+    "philips",
+    "white",
+    "color",
+    "starter",
+    "solar",
+    "rhythm",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B095KV736G?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-tech.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b015qic1pw",
+   "chakra": "root",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Midland ER310 Crank & Solar NOAA Radio",
+   "short": "Midland Radio",
+   "badge": "Root · Weather Alerts",
+   "why": "Keeps official weather alerts and phone charging alive when power and cell towers go out.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "housewarming"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Root Signature Feed · Grounded & Ready",
+   "tags": [
+    "midland",
+    "er310",
+    "crank",
+    "solar",
+    "noaa",
+    "radio",
+    "root",
+    "weather",
+    "alerts",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B015QIC1PW?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-storm.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b09s5n4bfj",
+   "chakra": "root",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "LifeStraw Peak Personal Water Filter",
+   "short": "LifeStraw Peak",
+   "badge": "Root · Clean Water",
+   "why": "Removes 99.999999% of bacteria and parasites for travel, hiking, or boil-water notices.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "housewarming"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Root Signature Feed · Grounded & Ready",
+   "tags": [
+    "lifestraw",
+    "peak",
+    "personal",
+    "water",
+    "filter",
+    "root",
+    "clean",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B09S5N4BFJ?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-storm.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b07hskryqw",
+   "chakra": "root",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Gorilla Waterproof Patch & Seal Tape",
+   "short": "Gorilla Patch Tape",
+   "badge": "Root · Instant Seal",
+   "why": "Permanent rubberized seal for roofs, gutters, tents, and outdoor gear—works even on damp surfaces.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "housewarming"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Root Signature Feed · Grounded & Ready",
+   "tags": [
+    "gorilla",
+    "waterproof",
+    "patch",
+    "seal",
+    "tape",
+    "root",
+    "instant",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B07HSKRYQW?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-storm.webp",
+   "for": "all",
+   "ages": []
+  },
+  {
+   "id": "amz-b000fjqqvi",
+   "chakra": "root",
+   "kind": "physical",
+   "tier": "Amazon price",
+   "title": "Ready America 72-Hour 2-Person Go-Bag",
+   "short": "72-Hour Go-Bag",
+   "badge": "Root · Peace of Mind",
+   "why": "Pre-packed survival backpack with 5-year water, food, blankets, and first aid ready by the door.",
+   "buy": null,
+   "skip": null,
+   "occasions": [
+    "housewarming"
+   ],
+   "speed": "2day",
+   "signals": [
+    "live"
+   ],
+   "owned_by_us": false,
+   "example": false,
+   "live": true,
+   "feed": "Your Root Signature Feed · Grounded & Ready",
+   "tags": [
+    "ready",
+    "america",
+    "hour",
+    "person",
+    "root",
+    "peace",
+    "mind",
+    "amazon",
+    "live"
+   ],
+   "url": "https://www.amazon.com/dp/B000FJQQVI?tag=bestofmusthav-20",
+   "image": "https://bestofmusthave.com/img/bomh-storm.webp",
+   "for": "all",
+   "ages": []
+  },
   {
    "id": "storm-ready-roof-check",
    "chakra": "root",
@@ -885,12 +1692,15 @@
    "kind": "eproduct",
    "tier": "Free",
    "title": "AI PowerToys",
-   "why": "Our own desktop helpers that let AI agents drag, upload and work faster. Free for the first 10 feed subscribers.",
-   "buy": "People who work with AI agents every day.",
-   "skip": "Anyone who doesn't use AI on a computer.",
+   "why": "Desktop helpers that let your AI agent drag, upload files and clear blocking windows, so it finishes the job.",
+   "buy": "You run AI agents on a Windows computer every day.",
+   "skip": "You don't use AI agents on a computer.",
    "occasions": [],
    "speed": "instant",
-   "signals": [],
+   "signals": [
+    "made",
+    "aidir"
+   ],
    "owned_by_us": true,
    "example": false,
    "tags": [
@@ -900,7 +1710,33 @@
     "desktop"
    ],
    "url": null,
-   "for": "all"
+   "for": "all",
+   "dir": {
+    "n": 1,
+    "rail": "AI PowerToys",
+    "short": "$39",
+    "price": {
+     "a": "$39",
+     "b": "$49"
+    },
+    "demo": "drag",
+    "interest": "AI PowerToys",
+    "status": "First 10 subscribers get it free",
+    "promise": {
+     "a": "Let your AI agent finish the job",
+     "b": "Your AI agent stops getting stuck on drags and uploads"
+    },
+    "cta": {
+     "a": "Get it free: subscribe",
+     "b": "Join the free first 10"
+    },
+    "whyBuy": [
+     "Does the drags and file pickers that AI agents often fail at.",
+     "One hotkey saves a drop spot, another drags to it.",
+     "Fills open file pickers and moves windows in the way.",
+     "Runs on your own Windows computer, so files stay with you."
+    ]
+   }
   },
   {
    "id": "ai-agent-store-and-course",
@@ -2401,6 +3237,181 @@
    ],
    "url": null,
    "for": "all"
+  },
+  {
+   "id": "one-click-shortcuts",
+   "chakra": "solar",
+   "kind": "eproduct",
+   "tier": "Price soon",
+   "title": "One-click shortcuts",
+   "why": "Type a few keys and get a full AI prompt or reply. One shortcut file works on every computer you own.",
+   "buy": "You type the same prompts and replies every day.",
+   "skip": "You rarely use AI or type the same thing twice.",
+   "occasions": [],
+   "speed": "instant",
+   "signals": [
+    "made",
+    "aidir"
+   ],
+   "owned_by_us": true,
+   "example": false,
+   "tags": [
+    "ai",
+    "tools",
+    "productivity",
+    "desktop",
+    "shortcuts",
+    "prompts"
+   ],
+   "url": null,
+   "for": "all",
+   "dir": {
+    "n": 2,
+    "rail": "One-click shortcuts",
+    "short": "$29",
+    "price": {
+     "a": "$29",
+     "b": "$39"
+    },
+    "demo": "type",
+    "interest": "One-click shortcuts",
+    "status": "Opening soon",
+    "promise": {
+     "a": "Your best prompts, one short code away",
+     "b": "Stop typing the same prompts every day"
+    },
+    "cta": {
+     "a": "Tell me when it opens",
+     "b": "Save my spot"
+    },
+    "whyBuy": [
+     "Your best prompts and replies, one short code away, in any app.",
+     "Light, full and deep versions of each prompt, so you choose how much the AI does.",
+     "One shared shortcut file: change it on one computer and every computer has it.",
+     "Starts with Windows, so it is always ready."
+    ]
+   }
+  },
+  {
+   "id": "eech",
+   "chakra": "solar",
+   "kind": "eproduct",
+   "tier": "Price soon",
+   "title": "Evolve Earth Coworker Harness",
+   "why": "An AI coworker that uses your computer for you: it looks at the screen, decides, clicks and checks its own work.",
+   "buy": "You want AI to do computer work, not just talk about it.",
+   "skip": "You want a finished app with no setup today.",
+   "occasions": [],
+   "speed": "week",
+   "signals": [
+    "made",
+    "aidir"
+   ],
+   "owned_by_us": true,
+   "example": false,
+   "tags": [
+    "ai",
+    "tools",
+    "productivity",
+    "desktop",
+    "agents",
+    "computer use"
+   ],
+   "url": null,
+   "for": "all",
+   "dir": {
+    "n": 3,
+    "rail": "Coworker Harness",
+    "short": "$49",
+    "price": {
+     "a": "$49",
+     "b": "$39"
+    },
+    "demo": "agent",
+    "interest": "Coworker Harness",
+    "status": "Early access, opening soon",
+    "promise": {
+     "a": "An AI coworker that does the clicking for you",
+     "b": "Give it a goal. Watch it work on your computer."
+    },
+    "cta": {
+     "a": "Tell me when it opens",
+     "b": "Save my early access spot"
+    },
+    "whyBuy": [
+     "Give it a goal and it works through the steps on your own computer.",
+     "A fast decision model picks each button, so simple steps don't wait on a big AI.",
+     "Works with AI PowerToys for drags, uploads and windows.",
+     "It writes down what it did and why, and waits for your yes on anything risky."
+    ]
+   }
+  },
+  {
+   "id": "ai-consulting",
+   "chakra": "thirdeye",
+   "kind": "service",
+   "tier": "Price soon",
+   "title": "AI trend consulting",
+   "why": "A monthly membership for business owners and AI builders who want to stay ahead of the trend, with a real person on the calls.",
+   "buy": "You run a business or build with AI and want a guide.",
+   "skip": "You only want a tool, not advice.",
+   "occasions": [],
+   "speed": "week",
+   "signals": [
+    "made",
+    "aidir"
+   ],
+   "owned_by_us": true,
+   "example": false,
+   "tags": [
+    "ai",
+    "consulting",
+    "strategy",
+    "business",
+    "trends",
+    "coaching"
+   ],
+   "url": null,
+   "for": "all",
+   "dir": {
+    "n": 4,
+    "rail": "Trend consulting",
+    "short": "From $500 a month",
+    "price": {
+     "a": "$500 a month",
+     "b": "$750 a month"
+    },
+    "demo": "brief",
+    "interest": "AI trend consulting",
+    "status": "Monthly membership, limited spots",
+    "service": true,
+    "promise": {
+     "a": "Stay ahead of AI without reading everything",
+     "b": "One call a month keeps your business ahead of AI"
+    },
+    "cta": {
+     "a": "Ask about a spot",
+     "b": "Request my first call"
+    },
+    "whyBuy": [
+     "Stay ahead of AI without reading everything: we track it and tell you what matters.",
+     "Every month: a strategy call and a written trend briefing for your business.",
+     "Top tier: weekly calls, and we build the tools with you.",
+     "Booking, briefings and follow-ups arrive on their own; the calls are with a person."
+    ],
+    "offers": [
+     [
+      "Monthly",
+      "{price}",
+      "Strategy call and trend briefing"
+     ],
+     [
+      "Weekly",
+      "$2,000 a month",
+      "Weekly calls and builds"
+     ]
+    ]
+   }
   }
  ]
 }

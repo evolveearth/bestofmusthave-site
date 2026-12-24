@@ -1,0 +1,36 @@
+{
+ "name": "Best of Must Have seller listings",
+ "how_to_list": "https://bestofmusthave.com/?sell=1",
+ "policy": "Every listing is reviewed. Nobody can pay to rank.",
+ "fields": {
+  "id": "short-id-with-dashes",
+  "status": "review | live | paused",
+  "title": "Product name",
+  "why": "Why it is worth owning, one line",
+  "kind": "luxury | course | eproduct | physical | service | experience",
+  "price": "US dollars as a number, set by the seller",
+  "url": "Product page link",
+  "image": "Picture link (optional)",
+  "chakra": "root | sacral | solar | heart | throat | thirdeye | crown",
+  "for": "her | him | all",
+  "ages": [
+   "kid",
+   "teen",
+   "20s",
+   "30s",
+   "50s",
+   "70s"
+  ],
+  "tags": [
+   "keywords"
+  ],
+  "seller": {
+   "name": "Seller name",
+   "role": "maker | agent | client"
+  },
+  "commission": "Percent offered to sharers (optional)",
+  "site": "Which website sells it, e.g. poweryogadiet.com (optional; empty = Best of Must Have)",
+  "category": "Seller category on that site (optional)"
+ },
+ "listings": []
+}

@@ -1,0 +1,58 @@
+// Dec 7: one master marketplace, many websites (Power Yoga Diet).
+const fs=require('fs'),path=require('path');const {JSDOM}=require(process.env.JSDOM);
+const dist=process.argv[2];
+const html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
+const m=html.match(/<script type="module" src="([^"]+)"/); const js=fs.readFileSync(path.join(dist,m[1].replace(/^\//,'')),'utf8');
+let fails=0; const ok=(k,c,v)=>{console.log((c?'PASS ':'FAIL ')+k.padEnd(48),v??'');if(!c)fails++;};
+function load(url,mob){
+  const dom=new JSDOM(html,{url,runScripts:'outside-only',pretendToBeVisual:true});
+  const w=dom.window; w.matchMedia=qq=>({matches:!!(mob&&/max-width:860px/.test(qq)),addEventListener(){},media:qq}); w.HTMLElement.prototype.scrollIntoView=()=>{};
+  w.AudioContext=function(){return{currentTime:0,destination:{},createOscillator(){return{type:'',frequency:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(g){return g},start(){},stop(){}}},createGain(){return{gain:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(x){return x}}}}};
+  Object.defineProperty(w.HTMLElement.prototype,'clientWidth',{get(){return this.id==='grid'?(mob?360:900):0}});
+  Object.defineProperty(w.HTMLElement.prototype,'clientHeight',{get(){return this.id==='grid'?560:0}});
+  const box={sub:null}; w.HTMLFormElement.prototype.submit=function(){box.sub=this;};
+  w.eval(js); const d=w.document; return {w,d,box,$:s=>d.querySelector(s),$$:s=>[...d.querySelectorAll(s)],click:el=>el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}))};
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+let P=load('https://bestofmusthave.com/?v=m&c=solar');
+ok('master: no review listings by default',!P.$$('.card').some(c=>/Element Spice Kits/.test(c.textContent)));
+ok('master: brand unchanged',P.$('#home b').textContent==='Best of Must Have');
+P=load('https://9adf93e1.bestofmusthave.pages.dev/?site=poweryogadiet&review=1&z=0');
+ok('site on by ?site: solar look',P.d.documentElement.getAttribute('data-chakra')==='solar'&&P.$('.skin').getAttribute('data-chakra')==='solar');
+ok('brand is Power Yoga Diet',P.$('#home b').textContent==='Power Yoga Diet');
+ok('opens on the marketplace map',P.$('#v-market').dataset.z==='0',P.$('#v-market').dataset.z);
+const titles=P.$$('.card').map(c=>c.textContent);
+ok('shows the 8 Power Yoga Diet listings only',titles.length===8&&titles.every(t=>!/Kindle|Coworker|Amazon/.test(t)),titles.length+' boxes');
+ok('footer: own name, no Amazon line',!/Amazon/.test(P.$('.bm-foot').textContent)&&/Power Yoga Diet/.test(P.$('.bm-foot').textContent));
+ok('address keeps site and review',/site=poweryogadiet/.test(P.w.location.search)&&/review=1/.test(P.w.location.search),P.w.location.search);
+P=load('https://9adf93e1.bestofmusthave.pages.dev/?site=poweryogadiet&review=1&v=m&p=pyd-coaching&z=3');
+ok('full page: coaching listing',/Element Coaching with Joseph/.test(P.$('.sq-h').textContent));
+ok('no invented price: says price coming',/price coming/i.test(P.$('#sq').textContent)&&!/\$\d/.test(P.$('#sq').textContent));
+ok('way out names the site',/every Power Yoga Diet offer/.test(P.$('[data-sqout]').textContent));
+ok('no Sanskrit words on the page',!/vata|pitta|kapha|dosha|rajasic|sattvic|tamasic|prana|abhyanga/i.test(P.d.body.textContent));
+P=load('https://9adf93e1.bestofmusthave.pages.dev/?site=poweryogadiet&review=1');
+P.click(P.$('#f-sell')); await wait(80);
+ok('sign-up: 5 practitioner categories',P.$$('#s-cat option').length===5,P.$$('#s-cat option').map(o=>o.value).join(' | '));
+ok('sign-up: element Wind Fire Earth',P.$$('#s-el option').map(o=>o.value).join(',')==='Wind,Fire,Earth,All three');
+ok('area of life fixed to solar and hidden',P.$('#s-chakra').value==='solar'&&P.$('#s-chakra').closest('label').hidden);
+ok('form posts as poweryogadiet.com',P.$('#sform input[name=site]').value==='poweryogadiet.com');
+P.$('#s-title-in').value='Element coaching, 4 sessions'; P.$('#s-why').value='Find your element and keep it in balance.'; P.$('#s-cat').value='Element coaches'; P.$('#s-el').value='Fire';
+P.click(P.$('#s-next')); await wait(40);
+P.click(P.$('#s-next')); await wait(40);
+P.$('#s-name').value='Test Person'; P.$('#s-email').value='test@example.com'; P.$('#s-ok1').checked=true; P.$('#s-ok2').checked=true;
+P.click(P.$('#s-next')); await wait(40);
+ok('proof of training is required',/training/.test(P.$('#s-note').textContent),P.$('#s-note').textContent);
+ok('no sharer commission asked yet',P.$('#s-comm').closest('label').classList.contains('master-only'));
+P.$('#s-proof').value='Certified 2019, Hawaii school';
+P.click(P.$('#s-next')); await wait(60);
+const msg=P.$('#s-msg').value;
+ok('message: site, category, element, proof',/Website: poweryogadiet\.com · Category: Element coaches · Element: Fire · Proof: Certified 2019/.test(msg));
+ok('form sent (submit stubbed in test)',P.box.sub&&P.box.sub.id==='sform');
+ok('done screen shown',!P.$('#s-done').hidden);
+P=load('https://poweryogadiet.com/?review=1');
+ok('own address turns the site on',P.$('#home b').textContent==='Power Yoga Diet'&&P.$$('.card').length===8,P.$$('.card').length);
+P=load('https://poweryogadiet.com/');
+ok('own address before review: no strangers shown',P.$$('.card').filter(c=>/Kindle|Coworker/.test(c.textContent)).length===0,P.$$('.card').length+' boxes');
+console.log(fails+' failures'); process.exit(0);
+})();

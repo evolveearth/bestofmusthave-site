@@ -1,0 +1,213 @@
+---
+import '../styles/app.css';
+import picks, { reviewPicks } from '../data/all-picks.mjs';
+import { SITES } from '../data/sites.mjs';
+import { CHAKRAS, AUDIENCES, GROUPS, LISTS, INTENTS, TIER_RANK, KIND_LABEL, SPEED_LABEL } from '../data/catalog.mjs';
+import { ENERGIES } from '../data/live-picks.mjs';
+import { SQ_TESTS, SQ_PRINCIPLES } from '../data/sq-tests.mjs';
+const LIVE_SITE = 'https://bestofmusthave.com';   // Classic look, 21 Collections, Newsletter and Privacy stay on the live site (one copy each)
+const { preset = null } = Astro.props;   // { c, g } on the 14 marketplace pages
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pages = picks.concat(reviewPicks).map(p => p.id);   // Dec 15: each product has its own page at /p/<id>/
+const data = JSON.stringify({ pages, picks, CHAKRAS, AUDIENCES, GROUPS, LISTS, INTENTS, TIER_RANK, KIND_LABEL, SPEED_LABEL, ENERGIES, preset, base, SQ_TESTS, SQ_PRINCIPLES, SITES, reviewPicks });
+const I = {
+  gift:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-3-6-3-6-1s4 1 6 1c2 0 6 1 6-1s-4-2-6 1"/>',
+  me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M12 2v1M20 8h1M3 8h1"/>',
+  learn:'<path d="M2 12C5 7 8 5 12 5s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5" opacity=".35"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  work:'<path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/>',
+  love:'<circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/>',
+};
+---
+<div class="bm" id="bm">
+  <header class="bm-head">
+    <button class="brand" id="home" aria-label="Best of Must Have, listen again">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="29"/><path d="M5 32c8-11 16-16 27-16s19 5 27 16c-8 11-16 16-27 16S13 43 5 32z"/><circle cx="32" cy="32" r="8.5"/></g><circle cx="32" cy="32" r="3.2" style="fill:var(--cc,var(--link))"/></svg>
+      <b>Best of Must Have</b>
+    </button>
+    <nav class="bar" aria-label="Filters">
+      <button class="pill" id="p-chakra" aria-haspopup="true" aria-expanded="false"><i class="dot" id="p-chakra-dot"></i><span class="v" id="p-chakra-v">All of life</span></button>
+      <div class="seg" role="group" aria-label="Who it is for" id="seg-g">
+        <button data-g="her" aria-pressed="false">Her</button><button data-g="him" aria-pressed="false">Him</button><button data-g="any" aria-pressed="true">Anyone</button>
+      </div>
+      <button class="pill" data-group="occasion" aria-haspopup="true" aria-expanded="false"><span class="k">Occasion</span><span class="v" data-v="occasion"></span></button>
+      <button class="pill" data-group="tier" aria-haspopup="true" aria-expanded="false"><span class="k">Budget</span><span class="v" data-v="tier"></span></button>
+      <button class="pill wide" data-group="kind" aria-haspopup="true" aria-expanded="false"><span class="k">Type</span><span class="v" data-v="kind"></span></button>
+      <button class="pill wide" data-group="speed" aria-haspopup="true" aria-expanded="false"><span class="k">Speed</span><span class="v" data-v="speed"></span></button>
+      <button class="pill" id="p-all" aria-haspopup="dialog"><span>All {GROUPS.reduce((a,g)=>a+g.opts.length,0)} filters</span><span class="n" id="p-all-n" hidden>0</span></button>
+    </nav>
+    <div class="tools">
+      <button class="pill only-small" id="p-small" aria-haspopup="dialog" aria-label="Filters"><svg class="fic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><i class="dot" id="p-small-dot"></i><span class="v" id="p-small-v">Filters</span><span class="n" id="p-small-n" hidden>0</span></button>
+      <button class="ico cart" id="t-cart" aria-label="Your cart" title="Your cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cn" id="cart-n" hidden>0</span></button>
+      <button class="ico" id="t-sub" aria-label="Get this view monthly" title="Get this view monthly"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>
+      <button class="ico" id="t-share" aria-label="Share this view" title="Share this view"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>
+      <button class="ico" id="t-sound" aria-pressed="true" aria-label="Sound on" title="Sound on"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button class="ico" id="t-mode" aria-label="Switch light or dark" title="Switch light or dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="view listen on" id="v-listen" aria-label="Tell us what you want">
+      <div class="ask glass">
+        <div class="eyebrow">Curated, never sold</div>
+        <h1 class="display hero">The best of everything,<br><em>chosen for you.</em></h1>
+        <p class="lede">Five quick taps, or say it in your own words. We listen first, then show only what fits, for her and for him. Nobody can pay to rank here.</p>
+        <div class="cta2"><button class="btn" id="quiz-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>Find mine in 5 taps</button><button class="btn ghost" id="sell-go">Sell here</button></div>
+        <p class="portal">Prefer a calmer layout? <a href={`${LIVE_SITE}/`} id="to-classic">Switch to the classic look</a></p>
+        <form class="say" id="say" role="search">
+          <label class="sr" for="q">Tell us in your own words</label>
+          <input id="q" name="q" autocomplete="off" placeholder="Or say it: a birthday gift for my mom who loves yoga…">
+          <button class="btn" type="submit">Find it</button>
+        </form>
+        <div class="heard" id="heard" aria-live="polite"></div>
+        <div class="row"><span class="lbl">Or start here</span>
+          <div class="seg" role="group" aria-label="Who it is for" id="seg-g2"><button data-g="her" aria-pressed="false">Her</button><button data-g="him" aria-pressed="false">Him</button><button data-g="any" aria-pressed="true">Anyone</button></div>
+        </div>
+        <div class="intents">
+          {INTENTS.map(t => (
+            <button class="intent" data-intent={t.id}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={I[t.icon]}></svg><span><b>{t.l}</b><span>{t.s}</span></span></button>
+          ))}
+        </div>
+        <div class="soulrow"><span class="hint only-hover">Rest on one to glide in, no click needed.</span><button class="link" id="soul-load" hidden>Load my Soul Signature (<span id="soul-name"></span>) →</button></div>
+        <div class="lbl lists-lbl">Curated best-of lists</div>
+        <div class="lists">{LISTS.map(l => <button class="opt" data-list={l.id}>{l.l}</button>)}</div>
+      </div>
+      <div class="lensbox" aria-hidden="true">
+        <div class="lens" id="lens"></div>
+        <div class="lens-cap"><div class="display" id="cap-t">The third eye sees what you need.</div><p id="cap-s">Say it plainly. We listen, then show only what fits.</p></div>
+      </div>
+    </section>
+
+    <section class="view market" id="v-market" aria-label="Marketplace">
+      <div class="res">
+        <div class="res-h">
+          <div style="min-width:0">
+            <div class="eyebrow" id="m-eyebrow">All of life · Anyone</div>
+            <h2 class="display" id="m-title">The best of everything</h2>
+            <p class="sub" id="m-sub"></p>
+          </div>
+          <div class="res-act"><span id="zm-top"></span><button class="btn ghost" id="again">Listen again</button></div>
+        </div>
+        <div class="grid" id="grid" role="list"></div>
+        <div class="refine" id="refine"></div>
+      </div>
+      <aside class="why glass" id="why" aria-label="Why this one" aria-live="polite"></aside>
+      <article class="sq" id="sq" aria-label="Full product page"></article>
+    </section>
+  </main>
+
+  <footer class="bm-foot">
+    <span>© 2026 <span id="f-name">Best of Must Have</span><span class="wide" id="f-wide"> · As an Amazon Associate, we earn from qualifying purchases · Curator: Joseph Schneekloth · Verdicts never for sale · No paid placements</span></span>
+    <nav aria-label="Footer">
+      <button id="f-sell">Sell here</button>
+      <button id="f-contact">Contact</button>
+      <a class="wide" href={`${LIVE_SITE}/marketplaces`}>21 Collections</a>
+      <a class="wide" href={`${LIVE_SITE}/newsletter`}>Newsletter</a>
+      <a class="wide xwide" href={`${base}/feed.xml`}>Feeds</a>
+      <a href={`${LIVE_SITE}/privacy/`}>Privacy</a>
+      <a class="master-only" href={`${base}/returns/`}>Returns</a>
+      <a href={`${LIVE_SITE}/`}>Classic look</a>
+      <a class="wide" href="https://evolveearth.com/">Evolve Earth</a>
+    </nav>
+  </footer>
+
+  <!-- popovers, sheets -->
+  <div class="pop" id="pop-chakra" role="dialog" aria-label="Area of life"><h4>Area of life</h4><div class="clist" id="clist"></div></div>
+  <div class="pop" id="pop-group" role="dialog" aria-label="Filter"><h4 id="pop-group-h"></h4><div class="opts" id="pop-group-o"></div></div>
+  <div class="pop sub-pop" id="pop-sub" role="dialog" aria-label="Get this view monthly">
+    <h4>Get this exact view monthly</h4>
+    <form id="subform" action="https://evolveearth.com/forms/contact.php" method="post" target="bm-sink">
+      <input type="hidden" name="site" value="bestofmusthave.com">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="name" value="Feed subscriber">
+      <input type="hidden" name="interest" value="Monthly matches">
+      <input type="hidden" name="message" id="sub-msg" value="">
+      <p id="sub-view"></p>
+      <input class="in" type="email" name="email" required placeholder="Your email" aria-label="Your email">
+      <p>One email on the first weekday of each month with new picks for this view. First issue Tuesday, December 1. The first 10 subscribers get AI PowerToys free. Unsubscribe any time.</p>
+      <button class="btn" type="submit" style="width:100%">Subscribe to this view</button>
+    </form>
+    <p id="sub-done" hidden>You're in. Your first matches arrive Tuesday, December 1.</p>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet-f" role="dialog" aria-label="All filters" aria-modal="true">
+    <div class="sheet-h"><h3>All {GROUPS.reduce((a,g)=>a+g.opts.length,0)} filters</h3><button class="ico" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="fs"><div class="fs-tabs" id="fs-tabs" role="tablist"></div><div class="fs-body" id="fs-body"></div></div>
+    <div class="sheet-f"><button class="link" id="f-clear">Clear all</button><span id="fs-count"></span><button class="btn" data-close id="f-show">Show picks</button></div>
+  </div>
+  <div class="sheet" id="sheet-c" role="dialog" aria-label="Send a message" aria-modal="true">
+    <div class="sheet-h"><h3>Send a message</h3><button class="ico" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <form class="form" id="cform" action="https://evolveearth.com/forms/contact.php" method="post" target="bm-sink">
+      <input type="hidden" name="site" value="bestofmusthave.com">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Name<input class="in" name="name" required></label>
+      <label>Email<input class="in" type="email" name="email" required></label>
+      <label>Phone (optional)<input class="in" type="tel" name="phone"></label>
+      <label>Interested in<select class="in" name="interest"><option>Suggest a product</option><option>Brand inquiry</option><option>Reader question</option><option>Something else</option></select></label>
+      <label class="full">Message<textarea class="in" name="message" rows="4" required></textarea></label>
+      <div class="full row"><span class="fine">Messages go straight to info@bestofmusthave.com. Brands can send products for review. No paid placements.</span><button class="btn" type="submit">Send message</button></div>
+    </form>
+    <div class="sheet-f"><span id="c-done"></span><span></span></div>
+  </div>
+  <div class="sheet step-sheet" id="sheet-q" role="dialog" aria-label="Find mine in 5 taps" aria-modal="true">
+    <div class="sheet-h"><div><div class="eyebrow" id="q-step">Step 1 of 5</div><h3 id="q-title">Who is it for?</h3></div><button class="ico" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="steps-dots" id="q-dots" aria-hidden="true"></div>
+    <div class="step-body" id="q-body"></div>
+    <div class="sheet-f"><button class="link" id="q-back">Back</button><span id="q-note"></span><button class="btn" id="q-next">Next</button></div>
+  </div>
+  <div class="sheet step-sheet" id="sheet-s" role="dialog" aria-label="Sell here" aria-modal="true">
+    <div class="sheet-h"><div><div class="eyebrow" id="s-step">Step 1 of 3</div><h3 id="s-title">Your product</h3></div><button class="ico" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="steps-dots" id="s-dots" aria-hidden="true"></div>
+    <form class="form step-body" id="sform" action="https://evolveearth.com/forms/contact.php" method="post" target="bm-sink" novalidate>
+      <input type="hidden" name="site" value="bestofmusthave.com">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="interest" value="Marketplace listing">
+      <input type="hidden" name="message" id="s-msg" value="">
+      <fieldset class="sstep" data-s="1">
+        <label class="full">Product name<input class="in" id="s-title-in" maxlength="80" required placeholder="Hand-poured beeswax candle set"></label>
+        <label class="full">Why it is worth owning, in one line<input class="in" id="s-why" maxlength="160" required placeholder="Burns clean for 60 hours and smells like a forest after rain."></label>
+        <label>Type<select class="in" id="s-kind">{Object.entries(KIND_LABEL).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+        <label>Your price in US dollars<input class="in" id="s-price" inputmode="decimal" placeholder="49"></label>
+        <label class="full">Link to the product page<input class="in" id="s-url" type="url" placeholder="https://"></label>
+      </fieldset>
+      <fieldset class="sstep" data-s="2" hidden>
+        <label class="site-only">What you offer<select class="in" id="s-cat"></select></label>
+        <label class="site-only">Element it helps<select class="in" id="s-el"></select></label>
+        <label>Area of life<select class="in" id="s-chakra">{CHAKRAS.map(c => <option value={c.id}>{c.name}: {c.life}</option>)}</select></label>
+        <label>Made for<select class="in" id="s-for"><option value="all">Anyone</option><option value="her">Her</option><option value="him">Him</option></select></label>
+        <div class="full checks" id="s-ages"><span class="lbl">Ages</span></div>
+        <label class="full">Picture link (optional)<input class="in" id="s-img" type="url" placeholder="https://"></label>
+        <label class="full">Keywords, comma separated (optional)<input class="in" id="s-tags" maxlength="120" placeholder="candles, calm, gift"></label>
+      </fieldset>
+      <fieldset class="sstep" data-s="3" hidden>
+        <label>I am<select class="in" id="s-role"><option>The maker or brand</option><option>An agent or affiliate</option><option>A client or reseller</option></select></label>
+        <label class="master-only">Commission for sharers, percent (optional)<input class="in" id="s-comm" inputmode="decimal" placeholder="10"></label>
+        <label>Your name<input class="in" name="name" id="s-name" required autocomplete="name"></label>
+        <label>Your email<input class="in" type="email" name="email" id="s-email" required autocomplete="email"></label>
+        <label class="full site-only"><span id="s-proof-l">Proof of training or testing</span><input class="in" id="s-proof" maxlength="200" placeholder="Where you trained, or a link to the lab test"></label>
+        <label class="full chk"><input type="checkbox" id="s-ok1"> I own this product or have the right to sell it.</label>
+        <label class="full chk"><input type="checkbox" id="s-ok2"> I understand every listing is reviewed and nobody can pay to rank here.</label>
+      </fieldset>
+      <div class="sdone full" id="s-done" hidden><div class="display">Thank you. Your listing is in review.</div><p>You can already see it in the marketplace on this device, marked "In review". We email you when it goes live for everyone, and we confirm any fees with you before your first sale.</p></div>
+    </form>
+    <div class="sheet-f"><button class="link" id="s-back">Back</button><span id="s-note"></span><button class="btn" id="s-next">Next</button></div>
+  </div>
+  <div class="sheet step-sheet" id="sheet-k" role="dialog" aria-label="Your cart" aria-modal="true">
+    <div class="sheet-h"><div><div class="eyebrow" id="k-step">Your cart</div><h3 id="k-title">Your cart</h3></div><button class="ico" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="step-body" id="k-body"></div>
+    <form class="form" id="kform" action="https://evolveearth.com/forms/contact.php" method="post" target="bm-sink" hidden>
+      <input type="hidden" name="site" value="bestofmusthave.com">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="interest" value="Sample order">
+      <input type="hidden" name="message" id="k-msg" value="">
+      <label>Your name<input class="in" name="name" required autocomplete="name"></label>
+      <label>Your email<input class="in" type="email" name="email" required autocomplete="email"></label>
+      <p class="fine full">This is a sample checkout while the marketplace opens. No card is asked for and nothing is charged. We email you when these picks can be bought for real.</p>
+    </form>
+    <div class="sheet-f"><button class="link" id="k-back">Keep shopping</button><span id="k-note"></span><button class="btn" id="k-next">Checkout</button></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <iframe name="bm-sink" id="bm-sink" title="form result" hidden></iframe>
+</div>
+<script type="application/json" id="bm-data" is:inline set:html={data}></script>
+<script src="../scripts/app.js"></script>

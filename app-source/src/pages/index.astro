@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Market from '../components/Market.astro';
+import picks from '../data/all-picks.mjs';
+import { MARKETS } from '../data/catalog.mjs';
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Best of Must Have', url: 'https://bestofmusthave.com/', email: 'info@bestofmusthave.com', parentOrganization: { '@type': 'Organization', name: 'Evolve Earth', url: 'https://evolveearth.com/' } },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Best of Must Have', url: 'https://bestofmusthave.com/' },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Best of Must Have marketplaces', itemListElement: MARKETS.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: `${m.c.name} for ${m.g}: ${m.c.life}`, url: `https://bestofmusthave.com/m/${m.slug}/` })) },
+];
+---
+<Base title="Best of Must Have | Curated marketplaces for every area of life" description="Tell us what you want and we show only what fits: hand-curated luxury, courses, digital and physical picks across 14 marketplaces, for her and for him. No paid placements." path="/" jsonld={jsonld}>
+  <Market />
+</Base>

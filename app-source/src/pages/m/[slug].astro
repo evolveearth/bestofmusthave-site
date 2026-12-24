@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Market from '../../components/Market.astro';
+import picks from '../../data/all-picks.mjs';
+import { MARKETS } from '../../data/catalog.mjs';
+export function getStaticPaths() { return MARKETS.map(m => ({ params: { slug: m.slug }, props: { m } })); }
+const { m } = Astro.props;
+const who = m.g === 'her' ? 'for her' : 'for him';
+const items = picks.filter(p => p.chakra === m.c.id && (p.for === m.g || p.for === 'all'));
+const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${m.c.name} ${who}: ${m.c.life}`, url: `https://bestofmusthave.com/m/${m.slug}/`, itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, description: p.why })) };
+---
+<Base title={`${m.c.life} ${who} | ${m.c.name} marketplace | Best of Must Have`} description={`The best ${m.c.life.toLowerCase()} picks ${who}, hand-curated: luxury first, then courses, digital and physical. ${items.length} picks so far. No paid placements.`} path={`/m/${m.slug}/`} jsonld={jsonld}>
+  <Market preset={{ c: m.c.id, g: m.g }} />
+</Base>

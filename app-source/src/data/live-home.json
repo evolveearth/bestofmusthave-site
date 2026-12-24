@@ -1,0 +1,49 @@
+{
+ "_note": "Read from window.__LISTEN_DATA__ on https://bestofmusthave.com/ on 2026-11-25 in Joseph's Chrome. Every Amazon link is amazon.com/dp/<asin> with affiliate tag bestofmusthav-20 (other link parameters not copied). Images are bestofmusthave.com/img/<file>.",
+ "start": "listen",
+ "listen": {
+  "kicker": "01 · Listen First · Soul Signature Curation",
+  "title": "What energy are you drawn to right now?",
+  "lead": "We do not start with a wall of products. Rest your cursor on what feels true today—we tune your chakra profile and reveal the exact objects worth owning.",
+  "hint": "Rest your cursor on any choice to glide deeper — no clicking needed.",
+  "caption": "Best of Must Have · Curated by your Soul Signature",
+  "img": "/img/bomh-holiday.webp",
+  "soulLogin": true,
+  "options": [
+   {"label":"Heart · Giving something unforgettable","sub":"Thoughtful holiday gifts with warmth, beauty, and lasting daily use","next":"feed_heart","img":"/img/bomh-holiday.webp","save":"Heart · Warmth & Giving"},
+   {"label":"Sacral · Daily rituals, kitchen & craft","sub":"Morning espresso, tactile cookware, and tools that elevate everyday living","next":"feed_sacral","img":"/img/bomh-kitchen.webp","save":"Sacral · Ritual & Craft"},
+   {"label":"Third Eye · Quiet, sleep & clean sanctuary","sub":"Pure air, deep rest, and calm home objects that clear mental noise","next":"feed_thirdeye","img":"/img/bomh-wellness.webp","save":"Third Eye · Sanctuary & Clarity"},
+   {"label":"Solar · Focus, travel & effortless power","sub":"Silence on flights, magnetic power, and sharp tools for getting things done","next":"feed_solar","img":"/img/bomh-tech.webp","save":"Solar · Focus & Momentum"},
+   {"label":"Root · Grounded, prepared & self-reliant","sub":"Weather radios, clean water filtration, and rugged home readiness gear","next":"feed_root","img":"/img/bomh-storm.webp","save":"Root · Grounded & Ready"}
+  ]
+ },
+ "tag": "bestofmusthav-20",
+ "cta": "Buy Now on Amazon",
+ "feeds": {
+  "heart": {"kicker":"02 · Your Heart Signature Feed · Holiday Gifts","items":[
+   ["Kindle Paperwhite","Heart · Quiet Joy","Kindle Paperwhite (16 GB, Glare-Free)","B0CFPJYX7P","bomh-holiday.webp","Weeks of battery, warm amber night light, and waterproof reading anywhere—our #1 gift for people who value quiet time."],
+   ["CozyChic Throw","Heart · Warmth","Barefoot Dreams CozyChic Throw Blanket","B00I8G9Y9S","bomh-wellness.webp","Unusually soft, washable microfiber knit that becomes everyone's favorite blanket in the house within ten minutes."],
+   ["YETI Rambler","Heart · Daily Ritual","YETI Rambler 20 oz Travel Tumbler","B073WJL99W","bomh-kitchen.webp","Keeps morning coffee hot for hours without metallic aftertaste and survives years of travel."],
+   ["Apple AirTag 4-Pack","Heart · Peace of Mind","Apple AirTag 4-Pack (Luggage & Keys)","B0D54JZTHY","bomh-tech.webp","Zero-stress holiday travel—quietly tracks suitcases, keys, and backpacks from your phone."]]},
+  "sacral": {"kicker":"02 · Your Sacral Signature Feed · Kitchen & Ritual","items":[
+   ["Breville Barista","Sacral · Morning Craft","Breville Barista Express Espresso Machine","B00CH9QWOU","bomh-kitchen.webp","Built-in conical burr grinder and real steam wand—turns every morning into a cafe ritual that pays for itself."],
+   ["Ninja DualZone","Sacral · Effortless Cooking","Ninja Foodi DualZone 8-Quart Air Fryer","B089TQ82WT","bomh-kitchen.webp","Two independent baskets finish mains and sides crisp and hot at the exact same minute."],
+   ["Lodge Cast Iron","Sacral · Heirloom Tool","Lodge 10.25-Inch Pre-Seasoned Cast Iron Skillet","B00006JSUA","bomh-kitchen.webp","Simple, indestructible, and gets better every year you cook on it—from seared steaks to oven cornbread."],
+   ["ThermoPro Probe","Sacral · Precision","ThermoPro Instant-Read Digital Thermometer","B01IHHLB3W","bomh-kitchen.webp","2-second waterproof probe removes all guesswork from holiday roasts and weeknight grilling."]]},
+  "thirdeye": {"kicker":"02 · Your Third Eye Signature Feed · Sanctuary & Sleep","items":[
+   ["Levoit Air Purifier","Third Eye · Clear Air","Levoit Core 300 True HEPA Air Purifier","B07VVK39F7","bomh-wellness.webp","Whisper-quiet bedroom filtration that removes dust, pollen, and smoke so you wake up clear-headed."],
+   ["Coop Pillow","Third Eye · Deep Rest","Coop Home Goods Adjustable Memory Pillow","B00EINBSJ2","bomh-wellness.webp","Add or remove cross-cut fill until your neck alignment feels effortless—one of the highest-return upgrades for sleep."],
+   ["Theragun Relief","Third Eye · Recovery","Theragun Relief Percussion Massager","B0CK3M4Q4B","bomh-wellness.webp","Quiet, lightweight ergonomic percussion for tight shoulders and lower backs at the end of long days."],
+   ["Shark AI Ultra","Third Eye · Zero Clutter","Shark AI Ultra Self-Empty Robot Vacuum","B09T4YZGQR","bomh-wellness.webp","Maps your rooms cleanly and empties itself for 60 days so floors stay spotless without mental effort."]]},
+  "solar": {"kicker":"02 · Your Solar Signature Feed · Focus & Tech","items":[
+   ["Sony WH-1000XM5","Solar · Deep Focus","Sony WH-1000XM5 Wireless Headphones","B09XS7JWHH","bomh-tech.webp","Effortless silence on flights and in busy cafes with 30-hour battery and crisp call clarity."],
+   ["Anker MagGo","Solar · Always Charged","Anker MagGo 10,000mAh Qi2 Power Bank","B0CFDPQXN4","bomh-tech.webp","Snap-on magnetic 15W wireless charging with a built-in kickstand and live battery readout."],
+   ["Jackery 300 Plus","Solar · Off-Grid Power","Jackery Explorer 300 Plus Power Station","B0C9L96MS8","bomh-tech.webp","Silent indoor LiFePO4 battery station for road trips, remote work, and home backup power."],
+   ["Philips Hue Kit","Solar · Rhythm","Philips Hue White & Color Starter Kit","B095KV736G","bomh-tech.webp","Shift from crisp daylight focus to warm candlelight wind-down with one tap."]]},
+  "root": {"kicker":"02 · Your Root Signature Feed · Grounded & Ready","items":[
+   ["Midland Radio","Root · Weather Alerts","Midland ER310 Crank & Solar NOAA Radio","B015QIC1PW","bomh-storm.webp","Keeps official weather alerts and phone charging alive when power and cell towers go out."],
+   ["LifeStraw Peak","Root · Clean Water","LifeStraw Peak Personal Water Filter","B09S5N4BFJ","bomh-storm.webp","Removes 99.999999% of bacteria and parasites for travel, hiking, or boil-water notices."],
+   ["Gorilla Patch Tape","Root · Instant Seal","Gorilla Waterproof Patch & Seal Tape","B07HSKRYQW","bomh-storm.webp","Permanent rubberized seal for roofs, gutters, tents, and outdoor gear—works even on damp surfaces."],
+   ["72-Hour Go-Bag","Root · Peace of Mind","Ready America 72-Hour 2-Person Go-Bag","B000FJQQVI","bomh-storm.webp","Pre-packed survival backpack with 5-year water, food, blankets, and first aid ready by the door."]]}
+ }
+}

@@ -1,0 +1,227 @@
+[
+ {
+  "id": "pyd-book",
+  "status": "review",
+  "title": "The Plain English Book of Elemental Living",
+  "why": "Elements, breath, food and shadow work with no strange words",
+  "kind": "eproduct",
+  "price": null,
+  "url": null,
+  "image": null,
+  "chakra": "solar",
+  "for": "all",
+  "ages": [
+   "20s",
+   "30s",
+   "50s",
+   "70s"
+  ],
+  "tags": [
+   "book",
+   "elements",
+   "food"
+  ],
+  "seller": {
+   "name": "Power Yoga Diet",
+   "role": "maker"
+  },
+  "commission": null,
+  "site": "poweryogadiet.com"
+ },
+ {
+  "id": "pyd-spice-kits",
+  "status": "review",
+  "title": "Element Spice Kits",
+  "why": "Warming for Wind, cooling for Fire, lightening for Earth",
+  "kind": "physical",
+  "price": null,
+  "url": null,
+  "image": null,
+  "chakra": "solar",
+  "for": "all",
+  "ages": [
+   "20s",
+   "30s",
+   "50s",
+   "70s"
+  ],
+  "tags": [
+   "food",
+   "spices"
+  ],
+  "seller": {
+   "name": "Power Yoga Diet",
+   "role": "maker"
+  },
+  "commission": null,
+  "site": "poweryogadiet.com"
+ },
+ {
+  "id": "pyd-unity-1-2",
+  "status": "review",
+  "title": "Unity Training Levels 1 and 2",
+  "why": "Video lessons: know your element, then balance it",
+  "kind": "course",
+  "price": null,
+  "url": null,
+  "image": null,
+  "chakra": "solar",
+  "for": "all",
+  "ages": [
+   "20s",
+   "30s",
+   "50s",
+   "70s"
+  ],
+  "tags": [
+   "course",
+   "practice"
+  ],
+  "seller": {
+   "name": "Power Yoga Diet",
+   "role": "maker"
+  },
+  "commission": null,
+  "site": "poweryogadiet.com"
+ },
+ {
+  "id": "pyd-food-cards",
+  "status": "review",
+  "title": "Element Food Cards",
+  "why": "Eat more, eat less and model days for each element",
+  "kind": "physical",
+  "price": null,
+  "url": null,
+  "image": null,
+  "chakra": "solar",
+  "for": "all",
+  "ages": [
+   "20s",
+   "30s",
+   "50s",
+   "70s"
+  ],
+  "tags": [
+   "food",
+   "cards"
+  ],
+  "seller": {
+   "name": "Power Yoga Diet",
+   "role": "maker"
+  },
+  "commission": null,
+  "site": "poweryogadiet.com"
+ },
+ {
+  "id": "pyd-gathering",
+  "status": "review",
+  "title": "Monthly Element Gathering, Oahu",
+  "why": "Practice, element dance, sharing circle and potluck",
+  "kind": "experience",
+  "price": null,
+  "url": null,
+  "image": null,
+  "chakra": "solar",
+  "for": "all",
+  "ages": [
+   "20s",
+   "30s",
+   "50s",
+   "70s"
+  ],
+  "tags": [
+   "oahu",
+   "community"
+  ],
+  "seller": {
+   "name": "Power Yoga Diet",
+   "role": "maker"
+  },
+  "commission": null,
+  "site": "poweryogadiet.com"
+ },
+ {
+  "id": "pyd-coaching",
+  "status": "review",
+  "title": "Element Coaching with Joseph",
+  "why": "Your element, your plan, and the shadow under the habit",
+  "kind": "service",
+  "price": null,
+  "url": null,
+  "image": null,
+  "chakra": "solar",
+  "for": "all",
+  "ages": [
+   "20s",
+   "30s",
+   "50s",
+   "70s"
+  ],
+  "tags": [
+   "coaching",
+   "one to one"
+  ],
+  "seller": {
+   "name": "Power Yoga Diet",
+   "role": "maker"
+  },
+  "commission": null,
+  "site": "poweryogadiet.com"
+ },
+ {
+  "id": "pyd-shadow-circle",
+  "status": "review",
+  "title": "Shadow Work Through the Body",
+  "why": "Small online circle: give each part a shape and a voice",
+  "kind": "service",
+  "price": null,
+  "url": null,
+  "image": null,
+  "chakra": "solar",
+  "for": "all",
+  "ages": [
+   "20s",
+   "30s",
+   "50s",
+   "70s"
+  ],
+  "tags": [
+   "shadow work",
+   "online"
+  ],
+  "seller": {
+   "name": "Power Yoga Diet",
+   "role": "maker"
+  },
+  "commission": null,
+  "site": "poweryogadiet.com"
+ },
+ {
+  "id": "pyd-clear-21",
+  "status": "review",
+  "title": "Clear Living Program, 21 days",
+  "why": "Five daily habits, food by element, weekly check-ins",
+  "kind": "course",
+  "price": null,
+  "url": null,
+  "image": null,
+  "chakra": "solar",
+  "for": "all",
+  "ages": [
+   "20s",
+   "30s",
+   "50s",
+   "70s"
+  ],
+  "tags": [
+   "program",
+   "habits"
+  ],
+  "seller": {
+   "name": "Power Yoga Diet",
+   "role": "maker"
+  },
+  "commission": null,
+  "site": "poweryogadiet.com"
+ }
+]

@@ -1,0 +1,27 @@
+---
+// Dec 15 2026: every product has its own page address, so search engines and ad links can find it.
+// The page opens straight on that product's one-screen full page (zoom 3), in its own website's look.
+// Listings still in review get a page too, but it tells search engines not to list it until it goes live.
+import Base from '../../layouts/Base.astro';
+import Market from '../../components/Market.astro';
+import picks, { reviewPicks } from '../../data/all-picks.mjs';
+import { SITES } from '../../data/sites.mjs';
+export function getStaticPaths() {
+  const seen = new Set();
+  return picks.map(p => ({ p, review: false })).concat(reviewPicks.map(p => ({ p, review: true })))
+    .filter(x => x.p.id && /^[a-z0-9-]+$/.test(x.p.id) && !seen.has(x.p.id) && seen.add(x.p.id))
+    .map(x => ({ params: { id: x.p.id }, props: x }));
+}
+const { p, review } = Astro.props;
+const siteKey = p.site ? Object.keys(SITES).find(k => SITES[k].host === p.site) : null;
+const site = siteKey ? SITES[siteKey] : null;
+const brand = site ? site.name : 'Best of Must Have';
+const home = site ? `https://${site.host}` : 'https://bestofmusthave.com';
+const text = (p.why || p.short || '').replace(/\s+/g, ' ').trim();
+const description = (text.length > 155 ? text.slice(0, 152).replace(/\s+\S*$/, '') + '...' : text) || `${p.title}, reviewed and ranked by the same rules as everything on ${brand}.`;
+const image = p.image || null;
+const jsonld = { '@context': 'https://schema.org', '@type': 'Product', name: p.title, description: p.why || text, url: `${home}/p/${p.id}/`, ...(image ? { image } : {}), brand: { '@type': 'Brand', name: brand } };
+---
+<Base title={`${p.title} | ${brand}`} description={description} path={`/p/${p.id}/`} home={home} noindex={review} image={image} jsonld={jsonld}>
+  <Market preset={{ p: p.id, ...(siteKey ? { site: siteKey } : {}), ...(review ? { review: true } : {}) }} />
+</Base>
