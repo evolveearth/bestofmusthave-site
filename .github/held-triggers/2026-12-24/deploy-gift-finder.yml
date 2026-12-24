@@ -1,0 +1,108 @@
+# DOES: Puts the Christmas Chakra Gift Finder live at gifts.bestofmusthave.com from this repo's gifts-app/ folder, with no chat,
+#       sign-in, desktop or n8n in the loop. Deploys ONLY gifts-app/ to its own Cloudflare Pages project "bomh-gifts", so the
+#       main bestofmusthave.com site (served by the chakra-sites worker) is never touched or overwritten.
+# IN:   GitHub secrets CLOUDFLARE_API_TOKEN (Pages Edit, DNS Edit on bestofmusthave.com, Workers KV Edit) and CLOUDFLARE_ACCOUNT_ID,
+#       set once at the evolveearth organization level for all repositories (this repo is public, so the org secret must cover public repos).
+#       Optional: STRIPE_SECRET_KEY / STRIPE_PUBLISHABLE_KEY (test keys first, then live) turn on card checkout on the page.
+# OUT:  production deployment on bomh-gifts.pages.dev and gifts.bestofmusthave.com, a KV store for the tone tree's learning,
+#       then a live check. Cloudflare keeps every earlier deployment for one-click rollback.
+# Added 2026-12-19 by claude-opus-5-5 (6-insight task "Christmas chakra gift finder"), same pattern as seowebandvideo-site.
+name: Deploy gift finder (gifts.bestofmusthave.com)
+
+on:
+  push:
+    branches: [main]
+    paths: ['gifts-app/**', '.github/workflows/deploy-gift-finder.yml']
+  workflow_dispatch:
+  # Every hour: goes live on its own as soon as the keys land in GitHub, with nobody pressing anything.
+  # Once the live page already carries this commit, the hourly run stops at the check and uploads nothing.
+  schedule:
+    - cron: '17 * * * *'
+
+concurrency:
+  group: cloudflare-pages-bomh-gifts
+  cancel-in-progress: false
+
+env:
+  PROJECT: bomh-gifts
+  DOMAIN: gifts.bestofmusthave.com
+  ZONE: bestofmusthave.com
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop quietly until the Cloudflare secrets exist
+        id: gate
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then echo "Cloudflare secrets not set yet: nothing deployed."; echo "ready=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(curl -s https://bomh-gifts.pages.dev/version.txt)" = "$GITHUB_SHA" ]; then
+            echo "Live page already carries $GITHUB_SHA: nothing to do."; echo "ready=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "ready=yes" >> "$GITHUB_OUTPUT"
+      - name: Build the tone tree and copy only the site files
+        if: steps.gate.outputs.ready == 'yes'
+        working-directory: gifts-app
+        run: |
+          node tools/build-tree.mjs
+          mkdir -p /tmp/site && rsync -a --exclude functions --exclude tools --exclude tone-tree ./ /tmp/site/
+          printf '%s' "$GITHUB_SHA" > /tmp/site/version.txt
+      - name: Make sure the Pages project and its learning store exist
+        if: steps.gate.outputs.ready == 'yes'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          API=https://api.cloudflare.com/client/v4; H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          curl -fsS -H "$H" "$API/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" >/dev/null 2>&1 || \
+            curl -fsS -X POST -H "$H" -H 'content-type: application/json' "$API/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects" \
+              --data "{\"name\":\"$PROJECT\",\"production_branch\":\"main\"}" >/dev/null && echo "Pages project ready"
+          NS=$(curl -fsS -H "$H" "$API/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces?per_page=100" | jq -r '.result[] | select(.title=="bomh-gifts-tone") | .id' | head -1)
+          if [ -z "$NS" ]; then NS=$(curl -fsS -X POST -H "$H" -H 'content-type: application/json' "$API/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces" --data '{"title":"bomh-gifts-tone"}' | jq -r '.result.id'); fi
+          if [ -n "$NS" ] && [ "$NS" != "null" ]; then
+            curl -fsS -X PATCH -H "$H" -H 'content-type: application/json' "$API/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" \
+              --data "{\"deployment_configs\":{\"production\":{\"kv_namespaces\":{\"TONE_KV\":{\"namespace_id\":\"$NS\"}}}}}" >/dev/null && echo "Tone learning store bound"
+          else echo "::warning::KV not available with this key; tone learning stays per browser."; fi
+      - name: Give the checkout its Stripe keys (only if the GitHub secrets exist)
+        if: steps.gate.outputs.ready == 'yes'
+        working-directory: gifts-app
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SK: ${{ secrets.STRIPE_SECRET_KEY }}
+          PK: ${{ secrets.STRIPE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -n "$SK" ] && [ -n "$PK" ]; then
+            printf '%s' "$SK" | npx --yes wrangler@3 pages secret put STRIPE_SECRET_KEY --project-name=$PROJECT
+            printf '%s' "$PK" | npx --yes wrangler@3 pages secret put STRIPE_PUBLISHABLE_KEY --project-name=$PROJECT
+          else echo "Stripe keys not in GitHub secrets yet: the cart saves order requests instead of charging."; fi
+      - name: Upload to Cloudflare Pages (production, functions included)
+        if: steps.gate.outputs.ready == 'yes'
+        working-directory: gifts-app
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages deploy /tmp/site --project-name=$PROJECT --branch=main --commit-dirty=true
+      - name: Point gifts.bestofmusthave.com at it
+        if: steps.gate.outputs.ready == 'yes'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          API=https://api.cloudflare.com/client/v4; H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          curl -sS -X POST -H "$H" -H 'content-type: application/json' "$API/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT/domains" --data "{\"name\":\"$DOMAIN\"}" | jq -c '{success, errors}'
+          ZID=$(curl -fsS -H "$H" "$API/zones?name=$ZONE" | jq -r '.result[0].id')
+          if [ -n "$ZID" ] && [ "$ZID" != "null" ]; then
+            HAS=$(curl -fsS -H "$H" "$API/zones/$ZID/dns_records?name=$DOMAIN" | jq -r '.result | length')
+            if [ "$HAS" = "0" ]; then curl -fsS -X POST -H "$H" -H 'content-type: application/json' "$API/zones/$ZID/dns_records" \
+              --data "{\"type\":\"CNAME\",\"name\":\"gifts\",\"content\":\"$PROJECT.pages.dev\",\"proxied\":true,\"comment\":\"gift finder, added by GitHub deploy 2026-12-19\"}" >/dev/null && echo "DNS added"; else echo "DNS already there"; fi
+          else echo "::warning::This key cannot read the bestofmusthave.com zone; add DNS Edit to it."; fi
+      - name: Check the live page answers
+        if: steps.gate.outputs.ready == 'yes'
+        run: |
+          sleep 25
+          for u in https://$PROJECT.pages.dev/ https://$DOMAIN/; do echo "$u -> $(curl -s -o /dev/null -w '%{http_code}' $u)"; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://$PROJECT.pages.dev/)" = "200"

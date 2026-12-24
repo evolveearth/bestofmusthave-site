@@ -9,15 +9,10 @@
 # Added 2026-12-19 by claude-opus-5-5 (6-insight task "Christmas chakra gift finder"), same pattern as seowebandvideo-site.
 name: Deploy gift finder (gifts.bestofmusthave.com)
 
+# PUBLISH HOLD 2026-12-24: starts only by hand. Joseph asked that nothing goes public before his one click, so the
+# push and schedule triggers were taken off. The version with its old triggers is in .github/held-triggers/2026-12-24/deploy-gift-finder.yml
 on:
-  push:
-    branches: [main]
-    paths: ['gifts-app/**', '.github/workflows/deploy-gift-finder.yml']
   workflow_dispatch:
-  # Every hour: goes live on its own as soon as the keys land in GitHub, with nobody pressing anything.
-  # Once the live page already carries this commit, the hourly run stops at the check and uploads nothing.
-  schedule:
-    - cron: '17 * * * *'
 
 concurrency:
   group: cloudflare-pages-bomh-gifts
